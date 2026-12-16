@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tabuada</title>
+    <meta name="claude:search" content="Gerador de tabuada simples feito com JavaScript e Tailwind CSS. O usuário escolhe um número e um intervalo e vê a tabuada de multiplicação, com botões de atalho, botões de mais e menos e destaque de linhas. Visual simples, fundo cinza claro e caixas brancas.">
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen bg-gray-100 text-gray-800">
+
+    <main class="mx-auto max-w-xl px-4 py-10">
+
+        <h1 class="mb-6 text-3xl font-bold">Tabuada</h1>
+
+        <form id="formTabuada" class="mb-6 space-y-4 rounded border border-gray-300 bg-white p-5" novalidate>
+
+            <div>
+                <label for="numero" class="mb-1 block font-medium">Número</label>
+                <div class="flex gap-2">
+                    <button type="button" id="btnMenos" aria-label="Diminuir número"
+                        class="w-10 rounded border border-gray-300 hover:bg-gray-100">&minus;</button>
+                    <input type="number" id="numero" value="5" step="1"
+                        class="w-full rounded border border-gray-300 px-3 py-2 text-center text-lg focus:border-blue-500 focus:outline-none">
+                    <button type="button" id="btnMais" aria-label="Aumentar número"
+                        class="w-10 rounded border border-gray-300 hover:bg-gray-100">+</button>
+                </div>
+                <p id="erro" class="mt-1 hidden text-sm text-red-600"></p>
+            </div>
+
+            <div id="atalhos" class="grid grid-cols-10 gap-1"></div>
+
+            <div>
+                <span class="mb-1 block font-medium">Multiplicar de</span>
+                <div class="flex items-center gap-2">
+                    <input type="number" id="inicio" value="1" min="0" max="100" aria-label="Início"
+                        class="w-full rounded border border-gray-300 px-3 py-2 text-center focus:border-blue-500 focus:outline-none">
+                    <span>até</span>
+                    <input type="number" id="fim" value="10" min="0" max="100" aria-label="Fim"
+                        class="w-full rounded border border-gray-300 px-3 py-2 text-center focus:border-blue-500 focus:outline-none">
+                </div>
+            </div>
+
+            <label class="flex items-center gap-2 text-sm">
+                <input type="checkbox" id="autoGerar" checked>
+                Atualizar enquanto digito
+            </label>
+
+            <div class="flex gap-2">
+                <button type="submit"
+                    class="flex-1 rounded bg-blue-600 px-4 py-2 font-medium text-white hover:bg-blue-700">
+                    Gerar tabuada
+                </button>
+                <button type="button" id="btnLimpar"
+                    class="rounded border border-gray-300 px-4 py-2 hover:bg-gray-100">
+                    Limpar
+                </button>
+            </div>
+        </form>
+
+        <section class="rounded border border-gray-300 bg-white p-5">
+            <div class="mb-3 flex items-baseline justify-between">
+                <h2 id="titulo" class="text-xl font-semibold">Tabuada</h2>
+                <p id="info" class="text-sm text-gray-500"></p>
+            </div>
+
+            <ul id="resultado" class="divide-y divide-gray-200" aria-live="polite"></ul>
+
+            <p id="vazio" class="hidden py-6 text-center text-gray-500">
+                Digite um número para gerar a tabuada.
+            </p>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
